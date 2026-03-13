@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTech | Admin Elite</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div id="loginCard">
+        <h2>Admin Login</h2>
+        <div class="login-form">
+            <input type="text" id="adminUser" class="login-input" placeholder="Username">
+            <input type="password" id="adminPass" class="login-input" placeholder="Password">
+            <button class="login-btn" onclick="handleLogin()">ENTER PORTAL</button>
+            <p id="errorMsg" style="color: #ff4757; display: none; margin-top: 15px; font-size: 14px; font-weight: 600;">
+                Invalid Credentials!
+            </p>
+        </div>
+    </div>
+
+    <div id="adminDashboard" style="display: none;">
+        <div class="header-box">
+            <h3>Elite Student Dashboard</h3>
+            <div class="header-right">
+                <button class="logout-btn" onclick="location.reload()">Log Out</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search ID, Name or Course..." onkeyup="filterTable()">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>STUDENT ID</th>
+                    <th>NAME</th>
+                    <th>COURSE</th>
+                    <th>AMOUNT</th>
+                    <th>PAYMENT MODE</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            if (user === "priya" && pass === "priya29") {
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                document.body.style.alignItems = 'flex-start';
+                document.body.style.height = 'auto';
+                document.body.style.paddingTop = '50px';
+                loadData();
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+
+        async function loadData() {
+            const tableBody = document.getElementById('studentTableBody');
+            tableBody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>Fetching Data...</td></tr>";
+
+            try {
+                const response = await fetch('http://localhost:8080/api/student/all');
+                const students = await response.json();
+                tableBody.innerHTML = ""; 
+                
+                students.forEach(student => {
+                    const payMode = student.paymentMode || 'Offline';
+                    tableBody.innerHTML += `
+                        <tr>
+                            <td>#${student.id}</td>
+                            <td>${student.name}</td>
+                            <td>${student.course}</td> 
+                            <td>₹${student.fee}</td>
+                            <td><span class="badge ${payMode === 'Online' ? 'online' : 'offline'}">${payMode}</span></td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                tableBody.innerHTML = "<tr><td colspan='5' style='text-align:center; color:red;'>API Error! Check Backend.</td></tr>";
+            }
+        }
+
+        function filterTable() {
+            let val = document.getElementById('searchInput').value.toLowerCase();
+            let rows = document.querySelectorAll('#studentTableBody tr');
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(val) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>

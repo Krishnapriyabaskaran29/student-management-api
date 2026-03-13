@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTech | Our Courses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="course.css">
+</head>
+<body>
+
+    <nav>
+        <a href="Home/home.html" class="logo">LearnTech</a>
+    </nav>
+
+    <header class="course-header">
+        <h1>Master New Skills</h1>
+        <p class="subtitle">Select your preferred course and start your career today!</p>
+    </header>
+
+    <div class="course-grid">
+        <div class="course-card">
+            <div class="icon">☕</div>
+            <h3>Java Full Stack Development</h3>
+            <p class="fee">25,000</p>
+            <button class="enroll-btn" onclick="enroll('Java Full Stack Development', 25000)">Enroll Now</button>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🐍</div>
+            <h3>Python Full Stack Development</h3>
+            <p class="fee">25,000</p>
+            <button class="enroll-btn" onclick="enroll('Python Full Stack Development', 25000)">Enroll Now</button>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🧪</div>
+            <h3>Data Science</h3>
+            <p class="fee">45,000</p>
+            <button class="enroll-btn" onclick="enroll('Data Science', 45000)">Enroll Now</button>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">⚛️</div>
+            <h3>MERN Stack Development</h3>
+            <p class="fee">30,000</p>
+            <button class="enroll-btn" onclick="enroll('MERN Stack Development', 30000)">Enroll Now</button>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🛡️</div>
+            <h3>Software Testing</h3>
+            <p class="fee">20,000</p>
+            <button class="enroll-btn" onclick="enroll('Software Testing', 20000)">Enroll Now</button>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">📊</div>
+            <h3>Data Analyst</h3>
+            <p class="fee">24,000</p>
+            <button class="enroll-btn" onclick="enroll('Data Analyst', 24000)">Enroll Now</button>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">🏦</div>
+            <h3>Banking & Finance</h3>
+            <p class="fee">35,000</p>
+            <button class="enroll-btn" onclick="enroll('Banking', 35000)">Enroll Now</button>
+        </div>
+    </div>
+
+    <script>
+        function enroll(courseName, price) {
+            localStorage.setItem('selectedCourse', courseName);
+            localStorage.setItem('selectedFee', price);
+            // Paths are important!
+            window.location.href = "payment.html"; 
+        }
+    </script>
+</body>
+</html>

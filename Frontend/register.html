@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnTech | Student Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Shining Background */
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #764ba2 0%, #667eea 50%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        /* Dancing & Glowing Container */
+        .login-container {
+            background: white;
+            padding: 3.5rem 2.5rem; /* Increased padding for space */
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: dance 0.6s ease-in-out infinite alternate;
+            border: 2px solid transparent;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .login-container:hover {
+            border-color: #f7b731;
+            transform: scale(1.01);
+        }
+
+        /* UNIQUE BRAND FONT (Same as Login Page) */
+        .brand-name {
+            font-family: 'Righteous', cursive;
+            font-size: 2.8rem;
+            color: #667eea;
+            margin-bottom: 0.2rem;
+            letter-spacing: 2px;
+        }
+
+        .login-form h2 {
+            margin-bottom: 1.8rem;
+            color: #555;
+            font-weight: 400;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1.5px solid #eee;
+            border-radius: 10px;
+            outline: none;
+            background: #f9f9f9;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .signup-link {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .signup-link a {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @keyframes dance {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1 class="brand-name">LearnTech</h1>
+        
+        <form class="login-form" id="registerForm">
+            <h2>Student Registration</h2>
+            
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email ID</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Create a password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Department</label>
+                <select id="dept" required>
+                    <option value="" disabled selected>Select Department</option>
+                    <option value="B.E Computer Science">B.E Computer Science</option>
+                    <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B.Sc CS">B.Sc Computer Science</option>
+                </select>
+            </div>
+
+            <button type="submit" class="login-btn">Register</button>
+            
+            <p class="signup-link">
+                Already have an account? <a href="login.html">Login</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>
